@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-laundry",
+      "description": "A bright and clean laundry room with neatly folded towels.",
+      "imageUrl": "https://picsum.photos/seed/laundry1/1920/1080",
+      "imageHint": "clean laundry"
+    }
+  ]
 }

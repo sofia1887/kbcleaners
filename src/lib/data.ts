@@ -1,3 +1,4 @@
+
 import { Shirt, Scissors, WashingMachine } from 'lucide-react';
 import { IronIcon } from '@/components/icons';
 import type { Service, PricingItem } from '@/lib/types';

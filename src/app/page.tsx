@@ -4,6 +4,7 @@ import { HowItWorks } from "@/components/how-it-works";
 import { Services } from "@/components/services";
 import { Pricing } from "@/components/pricing";
 import { SchedulePickup } from "@/components/schedule-pickup";
+import { Testimonials } from "@/components/testimonials";
 import { Contact } from "@/components/contact";
 import { Footer } from "@/components/footer";
 
@@ -17,6 +18,7 @@ export default function Home() {
         <Services />
         <Pricing />
         <SchedulePickup />
+        <Testimonials />
         <Contact />
       </main>
       <Footer />

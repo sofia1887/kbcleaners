@@ -18,3 +18,9 @@ export type OrderItem = {
   quantity: number;
   price: number;
 };
+
+export type Testimonial = {
+  quote: string;
+  name: string;
+  title: string;
+};

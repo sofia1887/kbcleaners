@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useTransition } from "react";
 import { useForm, useFieldArray } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -15,8 +15,9 @@ import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
 import { pricing } from "@/lib/data";
 import { cn } from "@/lib/utils";
-import { CalendarIcon, MinusCircle, PlusCircle, ShoppingCart } from "lucide-react";
+import { CalendarIcon, MinusCircle, PlusCircle, ShoppingCart, Loader2 } from "lucide-react";
 import { format } from "date-fns";
+import { schedulePickupAction } from "@/app/actions";
 
 const orderItemSchema = z.object({
   id: z.string(),
@@ -40,6 +41,7 @@ type ScheduleFormValues = z.infer<typeof scheduleSchema>;
 
 export function SchedulePickup() {
   const [step, setStep] = useState(1);
+  const [isPending, startTransition] = useTransition();
   const { toast } = useToast();
 
   const form = useForm<ScheduleFormValues>({
@@ -68,8 +70,18 @@ export function SchedulePickup() {
   }
 
   function onSubmit(data: ScheduleFormValues) {
-    console.log("Form Submitted:", data);
-    setStep(3);
+    startTransition(async () => {
+      const result = await schedulePickupAction(data);
+      if (result.success) {
+        setStep(3);
+      } else {
+        toast({
+          title: "Submission Failed",
+          description: "There was an error scheduling your pickup. Please try again.",
+          variant: "destructive",
+        });
+      }
+    });
   }
 
   const finalOrder = form.getValues();
@@ -241,7 +253,10 @@ export function SchedulePickup() {
                     Next: Enter Details
                   </Button>
                 ) : (
-                  <Button type="submit">Confirm Pickup</Button>
+                  <Button type="submit" disabled={isPending}>
+                    {isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Confirm Pickup
+                  </Button>
                 )}
               </CardFooter>
             </form>
